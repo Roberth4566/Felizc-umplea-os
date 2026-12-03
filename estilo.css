@@ -1,0 +1,901 @@
+
+/* =========================================
+   CUMPLEAÑOS DE NATHALY
+   DISEÑO ELEGANTE, MORADO Y RESPONSIVE
+   PRIMERA Y SEGUNDA PÁGINA
+========================================= */
+
+
+/* =========================================
+   1. COLORES Y CONFIGURACIÓN GENERAL
+========================================= */
+
+:root {
+    --fondo: #eee4f5;
+    --fondo-rosa: #e2d2ed;
+
+    --morado: #9872b5;
+    --morado-claro: #c4a8d8;
+    --morado-fuerte: #80549f;
+    --morado-oscuro: #634078;
+
+    --texto-oscuro: #493457;
+    --texto: #60466f;
+    --texto-suave: #765f84;
+
+    --dorado: #aa8957;
+    --blanco: #fffdfd;
+
+    --sombra: rgba(91, 61, 112, 0.16);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--texto);
+
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(196, 168, 216, 0.55),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 85% 80%,
+            rgba(152, 114, 181, 0.30),
+            transparent 40%
+        ),
+        linear-gradient(
+            135deg,
+            #e2d2ed,
+            #f0e8f5,
+            #e8dcf0
+        );
+
+    overflow-x: hidden;
+}
+
+button,
+a {
+    font-family: inherit;
+}
+
+
+/* =========================================
+   2. PRIMERA PÁGINA
+========================================= */
+
+.pagina-inicio {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 45px 20px;
+    overflow: hidden;
+}
+
+.luces-fondo {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(
+            circle at 50% 45%,
+            rgba(255, 255, 255, 0.65),
+            transparent 48%
+        );
+}
+
+.flores-laterales {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.flor-izquierda,
+.flor-derecha {
+    position: absolute;
+    font-size: 85px;
+    opacity: 0.48;
+    color: var(--morado-fuerte);
+    filter: drop-shadow(0 5px 12px var(--sombra));
+    animation: flotarFlor 6s ease-in-out infinite;
+}
+
+.flor-izquierda {
+    left: 5%;
+    top: 12%;
+}
+
+.flor-derecha {
+    right: 5%;
+    bottom: 12%;
+    animation-delay: 1.5s;
+}
+
+.destello-lateral {
+    position: absolute;
+    color: var(--dorado);
+    font-size: 24px;
+    opacity: 0.8;
+    animation: destello 3s ease-in-out infinite;
+}
+
+.destello-lateral:nth-child(1) {
+    top: 25%;
+    left: 18%;
+}
+
+.destello-lateral:nth-child(2) {
+    top: 70%;
+    right: 17%;
+    animation-delay: 1s;
+}
+
+.inicio {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 760px;
+    text-align: center;
+    padding: 25px 20px;
+    animation: aparecer 1.2s ease both;
+}
+
+.encabezado-inicio {
+    margin-bottom: 35px;
+}
+
+.linea-encabezado {
+    width: 95px;
+    height: 2px;
+    margin: 0 auto 17px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--dorado),
+        transparent
+    );
+}
+
+.etiqueta-inicio {
+    color: var(--morado-oscuro);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.flor-inicio {
+    margin: 22px 0;
+    color: var(--morado-fuerte);
+    font-size: 38px;
+    filter: drop-shadow(0 3px 5px rgba(128, 84, 159, 0.2));
+}
+
+.contenido-inicio {
+    margin: 0 auto;
+}
+
+.titulo-inicio {
+    color: var(--texto-oscuro);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(38px, 7vw, 64px);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: 1px;
+}
+
+.titulo-inicio span {
+    display: block;
+    margin-top: 8px;
+    color: var(--morado-fuerte);
+    font-style: italic;
+}
+
+.separador-inicio {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.simbolo-separador {
+    color: var(--dorado);
+    font-size: 21px;
+}
+
+.separador-inicio::before,
+.separador-inicio::after {
+    content: "";
+    width: 65px;
+    height: 1px;
+    background: var(--morado-claro);
+}
+
+.mensaje-inicio {
+    max-width: 530px;
+    margin: 0 auto;
+    color: var(--texto);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    line-height: 1.9;
+}
+
+.decoracion-cumpleanos {
+    margin: 35px 0 25px;
+}
+
+.adorno-superior,
+.adorno-inferior {
+    color: var(--dorado);
+    font-size: 22px;
+}
+
+.pastel-inicio {
+    display: block;
+    margin: 12px auto;
+    font-size: 55px;
+    filter: drop-shadow(0 5px 8px rgba(91, 61, 112, 0.15));
+    animation: pastelFlotante 4s ease-in-out infinite;
+}
+
+.invitacion-inicio {
+    margin-top: 30px;
+}
+
+.texto-invitacion {
+    margin-bottom: 22px;
+    color: var(--texto-suave);
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+.boton-inicio {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-width: 190px;
+    padding: 15px 28px;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(
+        135deg,
+        #76538f,
+        #9872b5,
+        #80549f
+    );
+    color: var(--blanco);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-decoration: none;
+    box-shadow: 0 8px 22px rgba(99, 64, 120, 0.25);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.boton-inicio:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 27px rgba(99, 64, 120, 0.35);
+}
+
+.icono-boton {
+    font-size: 17px;
+}
+
+.pie-inicio {
+    margin-top: 45px;
+}
+
+.linea-pie {
+    width: 70px;
+    height: 1px;
+    margin: 0 auto 14px;
+    background: var(--morado-claro);
+}
+
+.firma-inicio {
+    color: var(--morado-fuerte);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 16px;
+    font-style: italic;
+}
+
+.decoraciones-flotantes {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.decoraciones-flotantes span {
+    position: absolute;
+    color: var(--morado-fuerte);
+    opacity: 0.32;
+    animation: flotar 7s ease-in-out infinite;
+}
+
+.decoraciones-flotantes span:nth-child(1) {
+    top: 18%;
+    left: 12%;
+    font-size: 19px;
+}
+
+.decoraciones-flotantes span:nth-child(2) {
+    top: 75%;
+    left: 20%;
+    font-size: 14px;
+    animation-delay: 2s;
+}
+
+.decoraciones-flotantes span:nth-child(3) {
+    top: 30%;
+    right: 12%;
+    font-size: 22px;
+    animation-delay: 1s;
+}
+
+.decoraciones-flotantes span:nth-child(4) {
+    bottom: 15%;
+    right: 18%;
+    font-size: 17px;
+    animation-delay: 3s;
+}
+
+
+/* =========================================
+   3. SEGUNDA PÁGINA
+========================================= */
+
+.pagina-sorpresa {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 55px 20px;
+    overflow: hidden;
+}
+
+.sorpresa-minimal {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 760px;
+    margin: auto;
+    text-align: center;
+    animation: aparecer 1.2s ease both;
+}
+
+.detalle-superior {
+    margin-bottom: 40px;
+}
+
+.frase-revelacion {
+    color: var(--texto-oscuro);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(30px, 5vw, 46px);
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+.etiqueta-superior {
+    display: block;
+    margin-top: 20px;
+    color: #70418e;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.65);
+}
+
+.adorno-frase {
+    margin: 20px 0;
+    color: var(--dorado);
+    font-size: 25px;
+}
+
+.frase-especial {
+    margin: 25px auto;
+    color: var(--texto-oscuro);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(28px, 5vw, 43px);
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.4;
+}
+
+.frase-especial span {
+    color: var(--morado-fuerte);
+}
+
+.separador-decorativo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin: 30px 0;
+    color: var(--dorado);
+    font-size: 20px;
+}
+
+.separador-decorativo::before,
+.separador-decorativo::after {
+    content: "";
+    width: 65px;
+    height: 1px;
+    background: var(--morado-claro);
+}
+
+.boton-sorpresa {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 12px auto 35px;
+    padding: 14px 30px;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(
+        135deg,
+        #76538f,
+        #9872b5,
+        #80549f
+    );
+    color: var(--blanco);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(99, 64, 120, 0.25);
+    transition: all 0.3s ease;
+}
+
+.boton-sorpresa:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 27px rgba(99, 64, 120, 0.35);
+}
+
+
+/* =========================================
+   4. CARTA DE DEDICATORIA
+========================================= */
+
+.carta {
+    width: 100%;
+    max-width: 650px;
+    margin: 25px auto;
+    padding: 15px 20px;
+    text-align: center;
+    animation: aparecer 1s ease both;
+}
+
+.detalle-carta {
+    margin-bottom: 18px;
+    color: var(--dorado);
+    font-size: 22px;
+}
+
+.etiqueta-carta {
+    margin-bottom: 16px;
+    color: var(--morado-oscuro);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.titulo-carta {
+    margin-bottom: 25px;
+    color: var(--texto-oscuro);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(28px, 5vw, 38px);
+    font-weight: 400;
+}
+
+.linea-carta {
+    width: 75px;
+    height: 2px;
+    margin: 0 auto 25px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--dorado),
+        transparent
+    );
+}
+
+.mensaje-carta {
+    color: var(--texto);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    line-height: 2;
+    text-align: center;
+}
+
+.firma-carta {
+    margin-top: 30px;
+    color: var(--morado-fuerte);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 19px;
+    font-style: italic;
+}
+
+.mensaje-final {
+    margin-top: 35px;
+    color: var(--morado-oscuro);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    font-style: italic;
+    line-height: 1.8;
+}
+
+.adorno-final {
+    margin-top: 22px;
+    color: var(--dorado);
+    font-size: 24px;
+}
+
+.regreso {
+    margin-top: 35px;
+}
+
+.enlace-regreso {
+    display: inline-block;
+    color: var(--morado-fuerte);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.enlace-regreso:hover {
+    color: var(--morado-oscuro);
+}
+
+
+/* =========================================
+   5. ANIMACIONES
+========================================= */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes flotar {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+@keyframes flotarFlor {
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+
+    50% {
+        transform: translateY(-15px) rotate(5deg);
+    }
+}
+
+@keyframes destello {
+    0%, 100% {
+        opacity: 0.35;
+        transform: scale(0.9);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+@keyframes pastelFlotante {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+
+/* =========================================
+   6. RESPONSIVE - TABLETS
+========================================= */
+
+@media (max-width: 768px) {
+
+    .pagina-inicio,
+    .pagina-sorpresa {
+        padding: 40px 18px;
+    }
+
+    .inicio,
+    .sorpresa-minimal {
+        max-width: 650px;
+    }
+
+    .flor-izquierda,
+    .flor-derecha {
+        font-size: 65px;
+    }
+
+    .mensaje-inicio {
+        font-size: 17px;
+    }
+
+    .mensaje-carta {
+        font-size: 16px;
+    }
+
+    .detalle-superior {
+        margin-bottom: 32px;
+    }
+}
+
+
+/* =========================================
+   7. RESPONSIVE - CELULARES
+========================================= */
+
+@media (max-width: 480px) {
+
+    .pagina-inicio,
+    .pagina-sorpresa {
+        min-height: 100svh;
+        padding: 30px 16px;
+    }
+
+    .inicio {
+        padding: 20px 5px;
+    }
+
+    .encabezado-inicio {
+        margin-bottom: 25px;
+    }
+
+    .etiqueta-inicio {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    .flor-inicio {
+        margin: 18px 0;
+        font-size: 32px;
+    }
+
+    .titulo-inicio {
+        font-size: clamp(34px, 10vw, 46px);
+    }
+
+    .separador-inicio {
+        margin: 20px 0;
+    }
+
+    .mensaje-inicio {
+        font-size: 16px;
+        line-height: 1.8;
+    }
+
+    .decoracion-cumpleanos {
+        margin: 27px 0 20px;
+    }
+
+    .pastel-inicio {
+        font-size: 47px;
+    }
+
+    .texto-invitacion {
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .boton-inicio,
+    .boton-sorpresa {
+        padding: 13px 25px;
+        font-size: 13px;
+    }
+
+    .pie-inicio {
+        margin-top: 35px;
+    }
+
+    .flor-izquierda,
+    .flor-derecha {
+        font-size: 48px;
+        opacity: 0.35;
+    }
+
+    .sorpresa-minimal {
+        padding: 15px 4px;
+    }
+
+    .detalle-superior {
+        margin-bottom: 28px;
+    }
+
+    .frase-revelacion {
+        font-size: 29px;
+    }
+
+    .etiqueta-superior {
+        margin-top: 16px;
+        font-size: 11px;
+        letter-spacing: 3px;
+    }
+
+    .frase-especial {
+        font-size: 30px;
+        margin: 20px auto;
+    }
+
+    .separador-decorativo {
+        margin: 24px 0;
+    }
+
+    .carta {
+        padding: 10px 5px;
+        margin: 20px auto;
+    }
+
+    .titulo-carta {
+        font-size: 29px;
+        margin-bottom: 20px;
+    }
+
+    .mensaje-carta {
+        font-size: 15px;
+        line-height: 1.85;
+    }
+
+    .firma-carta {
+        font-size: 17px;
+    }
+
+    .mensaje-final {
+        font-size: 15px;
+        margin-top: 28px;
+    }
+
+    .regreso {
+        margin-top: 28px;
+    }
+}
+
+
+/* =========================================
+   8. RESPONSIVE - CELULARES PEQUEÑOS
+========================================= */
+
+@media (max-width: 360px) {
+
+    .pagina-inicio,
+    .pagina-sorpresa {
+        padding: 25px 12px;
+    }
+
+    .titulo-inicio {
+        font-size: 32px;
+    }
+
+    .frase-revelacion {
+        font-size: 26px;
+    }
+
+    .frase-especial {
+        font-size: 27px;
+    }
+
+    .etiqueta-superior {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .mensaje-inicio {
+        font-size: 15px;
+    }
+
+    .mensaje-carta {
+        font-size: 14px;
+    }
+
+    .flor-izquierda,
+    .flor-derecha {
+        font-size: 38px;
+    }
+}
+
+
+/* =========================================
+   9. ACCESIBILIDAD Y MOVIMIENTO
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* =========================================
+   BARRA DE DESPLAZAMIENTO PERSONALIZADA
+========================================= */
+
+/* Permitir desplazamiento vertical */
+html {
+    overflow-y: auto;
+    scroll-behavior: smooth;
+}
+
+body {
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* Barra lateral */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+/* Fondo de la barra */
+::-webkit-scrollbar-track {
+    background: #e2d2ed;
+}
+
+/* Parte que se mueve al arrastrarla */
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(
+        180deg,
+        #b18acb,
+        #80549f
+    );
+    border-radius: 20px;
+    border: 2px solid #e2d2ed;
+}
+
+/* Efecto al pasar el cursor */
+::-webkit-scrollbar-thumb:hover {
+    background: #634078;
+}
+
+/* Firefox */
+html {
+    scrollbar-width: thin;
+    scrollbar-color: #9872b5 #e2d2ed;
+}
