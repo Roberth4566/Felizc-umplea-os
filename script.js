@@ -1,5 +1,4 @@
 
-
 "use strict";
 
 /* =========================================
@@ -84,16 +83,17 @@ function escribirMensaje() {
         return;
     }
 
+    const caracteres = Array.from(dedicatoria);
     let posicion = 0;
 
     temporizadorEscritura = window.setInterval(() => {
 
-        mensaje.textContent += dedicatoria.charAt(posicion);
+        mensaje.textContent += caracteres[posicion];
 
         posicion++;
 
         // Finalizar cuando se complete el texto
-        if (posicion >= dedicatoria.length) {
+        if (posicion >= caracteres.length) {
 
             window.clearInterval(temporizadorEscritura);
             temporizadorEscritura = null;
@@ -155,13 +155,6 @@ function abrirCarta() {
     // Escribir dedicatoria
     escribirMensaje();
 
-    // Intentar reproducir música
-    const musica = obtenerElemento("musica");
-
-    if (musica) {
-        reproducirMusica(musica);
-    }
-
     // Desplazamiento suave
     window.setTimeout(() => {
 
@@ -175,109 +168,7 @@ function abrirCarta() {
 
 
 /* =========================================
-   7. REPRODUCIR MÚSICA
-========================================= */
-
-async function reproducirMusica(musica) {
-
-    if (!musica) {
-        return;
-    }
-
-    try {
-
-        await musica.play();
-
-        actualizarBotonMusica(true);
-
-    } catch (error) {
-
-        actualizarBotonMusica(false);
-
-        console.info(
-            "No se pudo iniciar la música. Puede reproducirla desde el botón."
-        );
-    }
-}
-
-
-/* =========================================
-   8. ACTUALIZAR BOTÓN DE MÚSICA
-========================================= */
-
-function actualizarBotonMusica(reproduciendo) {
-
-    const boton = obtenerElemento("controlMusica");
-
-    if (!boton) {
-        return;
-    }
-
-    if (reproduciendo) {
-
-        boton.textContent = "Ⅱ Pausar música";
-
-        boton.setAttribute("aria-label", "Pausar música");
-
-    } else {
-
-        boton.textContent = "♪ Reproducir música";
-
-        boton.setAttribute("aria-label", "Reproducir música");
-    }
-
-    boton.setAttribute(
-        "aria-pressed",
-        String(reproduciendo)
-    );
-}
-
-
-/* =========================================
-   9. CONFIGURAR REPRODUCTOR
-========================================= */
-
-function configurarMusica() {
-
-    const musica = obtenerElemento("musica");
-    const boton = obtenerElemento("controlMusica");
-
-    if (!musica || !boton) {
-        return;
-    }
-
-    musica.loop = true;
-
-    boton.addEventListener("click", async () => {
-
-        if (musica.paused) {
-
-            await reproducirMusica(musica);
-
-        } else {
-
-            musica.pause();
-
-            actualizarBotonMusica(false);
-        }
-    });
-
-    musica.addEventListener("play", () => {
-        actualizarBotonMusica(true);
-    });
-
-    musica.addEventListener("pause", () => {
-        actualizarBotonMusica(false);
-    });
-
-    musica.addEventListener("ended", () => {
-        actualizarBotonMusica(false);
-    });
-}
-
-
-/* =========================================
-   10. CREAR PÉTALOS FLOTANTES
+   7. CREAR PÉTALOS FLOTANTES
 ========================================= */
 
 function crearPetalo() {
@@ -317,7 +208,7 @@ function crearPetalo() {
 
 
 /* =========================================
-   11. CREAR DESTELLOS
+   8. CREAR DESTELLOS
 ========================================= */
 
 function crearDestellos() {
@@ -365,7 +256,7 @@ function crearDestellos() {
 
 
 /* =========================================
-   12. INICIAR DECORACIONES
+   9. INICIAR DECORACIONES
 ========================================= */
 
 function iniciarDecoraciones() {
@@ -385,7 +276,7 @@ function iniciarDecoraciones() {
 
 
 /* =========================================
-   13. LIMPIAR TEMPORIZADORES
+   10. LIMPIAR TEMPORIZADORES
 ========================================= */
 
 function limpiarTemporizadores() {
@@ -407,16 +298,13 @@ function limpiarTemporizadores() {
 
 
 /* =========================================
-   14. INICIALIZAR LA PÁGINA
+   11. INICIALIZAR LA PÁGINA
 ========================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
 
     // Activar efectos decorativos
     iniciarDecoraciones();
-
-    // Configurar reproductor de música
-    configurarMusica();
 
     // Configurar botón para abrir la carta
     const botonCarta = obtenerElemento("botonSorpresa");
@@ -432,7 +320,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 /* =========================================
-   15. LIMPIEZA AL SALIR
+   12. LIMPIEZA AL SALIR
 ========================================= */
 
 window.addEventListener("pagehide", () => {
@@ -440,3 +328,4 @@ window.addEventListener("pagehide", () => {
     limpiarTemporizadores();
 
 });
+
