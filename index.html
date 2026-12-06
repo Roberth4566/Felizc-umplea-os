@@ -6,40 +6,65 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="theme-color" content="#f8e8e8">
+    <meta name="theme-color" content="#e2d2ed">
     <meta name="description" content="Un pequeño detalle de cumpleaños preparado con cariño para Nathaly.">
 
     <title>Feliz cumpleaños, Nathaly 🌷</title>
 
+    <!-- TIPOGRAFÍAS -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+    <!-- ESTILOS -->
     <link rel="stylesheet" href="estilo.css">
 </head>
 
 <body class="pagina-inicio">
 
-    <!-- Fondo decorativo -->
+    <!-- MÚSICA DE FONDO -->
+    <audio
+        id="musica"
+        src="musica.mp3"
+        autoplay
+        loop
+        preload="auto">
+    </audio>
+
+    <!-- CONTROL DE MÚSICA -->
+    <button
+        type="button"
+        class="boton-musica"
+        id="controlMusica"
+        aria-label="Activar música"
+        aria-pressed="false">
+        ♫
+    </button>
+
+    <!-- FONDO DECORATIVO -->
     <div class="luces-fondo" aria-hidden="true">
         <span class="luz luz-1"></span>
         <span class="luz luz-2"></span>
         <span class="luz luz-3"></span>
     </div>
 
-    <!-- Decoraciones florales -->
+    <!-- DECORACIONES FLORALES -->
     <div class="flores-laterales" aria-hidden="true">
+
         <span class="flor-lateral flor-izquierda">✿</span>
         <span class="flor-lateral flor-derecha">❀</span>
+
         <span class="destello-lateral destello-uno">✧</span>
         <span class="destello-lateral destello-dos">✧</span>
+
     </div>
 
+    <!-- CONTENIDO PRINCIPAL -->
     <main class="inicio">
 
-        <!-- Encabezado -->
-        <header class="encabezado-inicio">
+        <!-- ENCABEZADO -->
+        <header class="encabezado-inicio animacion-entrada">
 
             <span class="linea-encabezado"></span>
 
@@ -51,13 +76,13 @@
 
         </header>
 
-        <!-- Decoración principal -->
-        <div class="flor-inicio" aria-hidden="true">
+        <!-- FLOR PRINCIPAL -->
+        <div class="flor-inicio animacion-entrada" aria-hidden="true">
             ✿
         </div>
 
-        <!-- Título -->
-        <section class="contenido-inicio">
+        <!-- TÍTULO Y MENSAJE -->
+        <section class="contenido-inicio animacion-entrada">
 
             <h1 class="titulo-inicio">
                 ¡Feliz cumpleaños!
@@ -65,12 +90,14 @@
             </h1>
 
             <div class="separador-inicio" aria-hidden="true">
+
                 <span></span>
                 <span class="simbolo-separador">✧</span>
                 <span></span>
+
             </div>
 
-            <p class="mensaje-inicio">
+            <p class="mensaje-inicio texto-progresivo">
                 Porque hay personas que, sin darse cuenta,
                 hacen que ciertos días sean aún más bonitos.
                 Hoy es uno de esos días especiales para usted.
@@ -78,8 +105,10 @@
 
         </section>
 
-        <!-- Ilustración de cumpleaños -->
-        <section class="decoracion-cumpleanos" aria-label="Decoración de cumpleaños">
+        <!-- DECORACIÓN DE CUMPLEAÑOS -->
+        <section
+            class="decoracion-cumpleanos animacion-entrada"
+            aria-label="Decoración de cumpleaños">
 
             <div class="adorno-superior">
                 <span>✧</span>
@@ -99,22 +128,24 @@
 
         </section>
 
-        <!-- Invitación -->
-        <section class="invitacion-inicio">
+        <!-- INVITACIÓN A LA SORPRESA -->
+        <section class="invitacion-inicio animacion-entrada">
 
             <p class="texto-invitacion">
                 He preparado un pequeño detalle para usted...
             </p>
 
             <a href="sorpresa.html" class="boton-inicio">
+
                 <span>Abrir mi sorpresa</span>
-                <span class="icono-boton">💌</span>
+                <span class="icono-boton" aria-hidden="true">💌</span>
+
             </a>
 
         </section>
 
-        <!-- Firma -->
-        <footer class="pie-inicio">
+        <!-- FIRMA -->
+        <footer class="pie-inicio animacion-entrada">
 
             <span class="linea-pie"></span>
 
@@ -127,12 +158,18 @@
 
     </main>
 
-    <!-- Animaciones decorativas -->
-    <div class="decoraciones-flotantes" aria-hidden="true"></div>
+    <!-- CONTENEDOR PARA PÉTALOS Y DESTELLOS -->
+    <div
+        class="decoraciones-flotantes"
+        id="decoracionesFlotantes"
+        aria-hidden="true">
+    </div>
 
+    <!-- JAVASCRIPT -->
     <script src="script.js"></script>
 
 </body>
 </html>
+
 
 
