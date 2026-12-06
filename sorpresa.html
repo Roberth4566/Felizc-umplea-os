@@ -11,17 +11,36 @@
 
     <title>Para usted, Nathaly 🌷</title>
 
-    <!-- Tipografías elegantes -->
+    <!-- TIPOGRAFÍAS -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Estilos -->
+    <!-- ESTILOS -->
     <link rel="stylesheet" href="estilo.css">
 </head>
 
 <body class="pagina-sorpresa">
+
+    <!-- MÚSICA DE FONDO -->
+    <audio
+        id="musica"
+        src="musica.mp3"
+        autoplay
+        loop
+        preload="auto">
+    </audio>
+
+    <!-- CONTROL DE MÚSICA -->
+    <button
+        type="button"
+        class="boton-musica"
+        id="controlMusica"
+        aria-label="Activar música"
+        aria-pressed="false">
+        ♫
+    </button>
 
     <!-- FONDO SUAVE -->
     <div class="luces-fondo" aria-hidden="true">
@@ -30,18 +49,16 @@
         <span class="luz luz-3"></span>
     </div>
 
-
     <!-- CONTENIDO PRINCIPAL -->
     <main class="sorpresa-minimal">
 
         <!-- DETALLE SUPERIOR -->
-        <div class="detalle-superior" aria-hidden="true">
+        <div class="detalle-superior animacion-entrada" aria-hidden="true">
             ✧
         </div>
 
-
         <!-- FRASE ESPECIAL -->
-        <section class="frase-revelacion">
+        <section class="frase-revelacion animacion-entrada">
 
             <span class="etiqueta-superior">
                 UN DETALLE PARA USTED
@@ -51,7 +68,7 @@
                 🌷
             </div>
 
-            <h1 class="frase-especial">
+            <h1 class="frase-especial texto-progresivo">
                 Las mujeres como usted suceden una vez en la vida…
                 <span>así de valiosa es usted.</span>
             </h1>
@@ -62,18 +79,18 @@
                 <span></span>
             </div>
 
+            <!-- BOTÓN PARA ABRIR LA CARTA -->
             <button
                 type="button"
                 class="boton-sorpresa"
                 id="botonSorpresa">
 
-                Leer mi carta
+                <span>Leer mi carta</span>
                 <span aria-hidden="true">💌</span>
 
             </button>
 
         </section>
-
 
         <!-- CARTA -->
         <section class="carta" id="carta" hidden>
@@ -107,7 +124,6 @@
 
         </section>
 
-
         <!-- VOLVER -->
         <footer class="regreso">
 
@@ -119,18 +135,15 @@
 
     </main>
 
-
-    <!-- DECORACIONES SUTILES -->
+    <!-- PÉTALOS Y DESTELLOS -->
     <div
         class="decoraciones-flotantes"
+        id="decoracionesFlotantes"
         aria-hidden="true">
     </div>
-
 
     <!-- JAVASCRIPT -->
     <script src="script.js"></script>
 
 </body>
-
 </html>
-
